@@ -30,7 +30,7 @@
         // No src yet: site.js starts each demo when its project comes near.
         return `<div class="art art-embed${dark ? ' on-dark' : ''}"><iframe data-src="${src}#${name}" title="${esc(title)}, ${label}"></iframe></div>`;
       }
-      return `<div class="art"><div class="art-in">${NOTES[key]()}</div></div>`;
+      return `<div class="art"><div class="art-in" tabindex="0" role="group" aria-label="${esc(title)}">${NOTES[key]()}</div></div>`;
     },
   };
 })();

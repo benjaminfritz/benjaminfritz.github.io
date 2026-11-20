@@ -447,7 +447,7 @@ function goToSection(el, animate) {
     const g = sheet.getContext('2d');
     g.fillStyle = '#0d0d0c';
     g.fillRect(0, 0, W, H);
-    g.font = `500 ${ch * 0.94}px 'Funnel Sans', sans-serif`;
+    g.font = `500 ${ch * 0.94}px ${getComputedStyle(btn).getPropertyValue('--font-body')}`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillStyle = '#eeeae2';
