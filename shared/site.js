@@ -12,7 +12,7 @@ document.getElementById('name').innerHTML = `<span class="sr-only">${P.name}</sp
 document.getElementById('plates').innerHTML = P.projects.map((p) => `
 <section class="plate" id="${p.id}" aria-labelledby="t-${p.id}">
   <header class="plate-head">
-    <h2 id="t-${p.id}">${p.name.replace('/', '/<wbr>')}</h2>
+    <h2 id="t-${p.id}">${p.name.split(/(\s+)|(?<=\/)/).filter(Boolean).map(part => part.trim() ? `<span class="title-part">${part}</span>${part.endsWith('/') ? '<wbr>' : ''}` : part).join('')}</h2>
     <div><p>${p.summary}</p><p class="facts">${p.meta}</p></div>
   </header>
   <div class="stage">
@@ -31,7 +31,7 @@ document.getElementById('plates').innerHTML = P.projects.map((p) => `
 
 document.getElementById('about').innerHTML = `
   <div>
-    <h2 id="t-about">About</h2>
+    <h2 id="t-about"><span class="title-part">About</span></h2>
     <button class="portrait" type="button" aria-pressed="false" aria-label="Portrait of Benjamin Fritz. Press to switch between character art and photo.">
       <picture><source srcset="shared/portrait.avif" type="image/avif"><img src="shared/portrait.jpg" width="1400" height="875" alt="" decoding="async"></picture>
       <canvas aria-hidden="true"></canvas>
@@ -42,6 +42,25 @@ document.getElementById('about').innerHTML = `
     ${P.about.paragraphs.map((t) => `<p>${t}</p>`).join('')}
     <ul class="focus">${P.about.focus.map((t) => `<li>${t}</li>`).join('')}</ul>
   </div>`;
+
+if (!reduced && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio < 0.99) continue;
+      reveal.unobserve(target);
+      const parts = [...target.querySelectorAll('.title-part')];
+      const firstTop = parts[0].offsetTop;
+      for (const part of parts) {
+        part.style.setProperty('--line-delay', part.offsetTop > firstTop ? '130ms' : '0ms');
+      }
+      target.classList.add('title-visible');
+    }
+  }, { threshold: 0.99, rootMargin: '0px 0px -64px' });
+  document.querySelectorAll('.plate-head h2, #t-about, .close h2').forEach(title => {
+    title.classList.add('title-pending');
+    reveal.observe(title);
+  });
+}
 
 const DPR = Math.min(2, devicePixelRatio || 1);
 const fit = (c) => { const r = c.getBoundingClientRect(); c.width = r.width * DPR; c.height = r.height * DPR; const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return x; };

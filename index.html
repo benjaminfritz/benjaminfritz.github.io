@@ -72,6 +72,15 @@ h1, h2, p, figure, dl { margin: 0; }
 .plate-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--aside)); gap: 16px 32px; align-items: end; padding: 0 var(--gutter) clamp(20px, 4svh, 36px); }
 h2 { font: 400 clamp(2.5rem, 7vw, 6.25rem)/1.02 var(--font-display); letter-spacing: -.025em; overflow-wrap: anywhere; }
 .plate-head > div { font-size: .9375rem; }
+.title-part { display: inline-block; max-width: 100%; }
+@keyframes title-rise {
+  from { opacity: 0; transform: translateY(.28em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .title-pending:not(.title-visible) .title-part { opacity: 0; }
+  .title-visible .title-part { animation: title-rise 900ms cubic-bezier(.25, .65, .35, 1) var(--line-delay) backwards; }
+}
 .plate-head p { text-wrap: pretty; }
 .facts { color: var(--fg-2); margin-top: 8px; font-size: .875rem; }
 
@@ -102,7 +111,17 @@ h2 { font: 400 clamp(2.5rem, 7vw, 6.25rem)/1.02 var(--font-display); letter-spac
 .now { position: absolute; left: 0; top: 0; width: 1px; height: 54px; background: var(--fg); }
 
 .close { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, var(--aside)); gap: 24px 32px; padding: clamp(56px, 12svh, 128px) var(--gutter) 32px; border-top: 1px solid var(--line); }
+.close h2 { align-self: start; }
 .close h2 a { display: inline-block; transform-origin: left center; text-decoration-thickness: 2px; text-underline-offset: .12em; transition: transform 160ms var(--ease-out); }
+.close h2 a { text-decoration: none; }
+.close h2 a .title-part { display: inline; position: relative; text-decoration: underline 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .close .title-visible .title-part { animation-name: contact-title-rise; }
+}
+@keyframes contact-title-rise {
+  from { opacity: 0; top: .28em; }
+  to { opacity: 1; top: 0; }
+}
 .close h2 a:active { transform: scale(.98); }
 #top:focus, #about:focus, #imprint:focus { outline: none; }
 .close p { color: var(--fg-2); align-self: end; }
@@ -187,7 +206,7 @@ h2 { font: 400 clamp(2.5rem, 7vw, 6.25rem)/1.02 var(--font-display); letter-spac
 <main><div id="plates"></div><section class="about" id="about" aria-labelledby="t-about"></section></main>
 <footer>
 <div class="close">
-  <h2><a id="mail2" href="#">Get in touch</a></h2>
+  <h2><a id="mail2" href="#"><span class="title-part">Get </span><span class="title-part">in </span><span class="title-part">touch</span></a></h2>
   <p>I’m always curious and open to new opportunities to grow and learn. If you’re building something interesting, say hi.</p>
 </div>
 <section class="imprint" id="imprint" aria-labelledby="t-imprint">
