@@ -78,8 +78,15 @@ h2 { font: 400 clamp(2.5rem, 7vw, 6.25rem)/1.02 var(--font-display); letter-spac
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .title-pending:not(.title-visible) .title-part { opacity: 0; }
+  .title-pending:not(.title-visible) .title-part,
+  .plate-head > .title-pending:not(.title-visible) + div > p,
+  .close > .title-pending:not(.title-visible) + p,
+  .about-copy.copy-pending :is(p, li) { opacity: 0; }
   .title-visible .title-part { animation: title-rise 900ms cubic-bezier(.25, .65, .35, 1) var(--line-delay) backwards; }
+  .plate-head > .title-visible + div > p,
+  .close > .title-visible + p,
+  .about-copy.copy-visible :is(p, li) { animation: title-rise 600ms cubic-bezier(.25, .65, .35, 1) var(--copy-delay, 0ms) backwards; }
+  .plate-head > .title-visible + div > .facts { animation-delay: 130ms; }
 }
 .plate-head p { text-wrap: pretty; }
 .facts { color: var(--fg-2); margin-top: 8px; font-size: .875rem; }

@@ -39,11 +39,22 @@ document.getElementById('about').innerHTML = `
     <p class="exposure-note">Yup, that’s me. Nice to see you!</p>
   </div>
   <div class="about-copy">
-    ${P.about.paragraphs.map((t) => `<p>${t}</p>`).join('')}
-    <ul class="focus">${P.about.focus.map((t) => `<li>${t}</li>`).join('')}</ul>
+    ${P.about.paragraphs.map((t, i) => `<p style="--copy-delay:${i * 130}ms">${t}</p>`).join('')}
+    <ul class="focus">${P.about.focus.map((t, i) => `<li style="--copy-delay:${P.about.paragraphs.length * 130 + i * 60}ms">${t}</li>`).join('')}</ul>
   </div>`;
 
 if (!reduced && 'IntersectionObserver' in window) {
+  const aboutCopy = document.querySelector('.about-copy');
+  aboutCopy.classList.add('copy-pending');
+  const showAboutCopy = () => {
+    aboutCopy.classList.replace('copy-pending', 'copy-visible');
+    copyObserver.disconnect();
+  };
+  // The portrait sits between the title and copy in the stacked layout.
+  const copyObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) showAboutCopy();
+  }, { rootMargin: '0px 0px -64px' });
+  copyObserver.observe(aboutCopy);
   const reveal = new IntersectionObserver(entries => {
     for (const { target, intersectionRatio } of entries) {
       if (intersectionRatio < 0.99) continue;
@@ -54,6 +65,7 @@ if (!reduced && 'IntersectionObserver' in window) {
         part.style.setProperty('--line-delay', part.offsetTop > firstTop ? '130ms' : '0ms');
       }
       target.classList.add('title-visible');
+      if (target.id === 't-about' && target.getBoundingClientRect().right <= aboutCopy.getBoundingClientRect().left) showAboutCopy();
     }
   }, { threshold: 0.99, rootMargin: '0px 0px -64px' });
   document.querySelectorAll('.plate-head h2, #t-about, .close h2').forEach(title => {
