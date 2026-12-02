@@ -68,6 +68,13 @@ h3 { font: 500 1rem/1.6 var(--font-body); }
 .end { padding: 24px var(--gutter) 36px; border-top: 1px solid var(--line); color: var(--fg-2); font-size: .9375rem; }
 .end a { display: inline-block; padding-block: 4px; }
 
+@media screen {
+  .experience { padding-bottom: 0; }
+  .experience-continuation { padding-top: 0; border-top: 0; }
+  .experience-continuation h2 { display: none; }
+  .experience-continuation .rows { grid-column: -2 / -1; }
+  .experience-continuation .rows > li:first-child { padding-top: 12px; border-top: 1px solid var(--line); }
+}
 @media screen and (max-width: 960px) {
   .sec { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
 }
@@ -85,7 +92,7 @@ h3 { font: 500 1rem/1.6 var(--font-body); }
 }
 @media (prefers-reduced-motion: reduce) { .lang a, .back, .pdf, .pdf .i, .back .i { transition: none; } }
 
-/* Print and the PDF: inverted for white paper, no backgrounds, compact enough for one or two A4 pages. */
+/* Print and PDF: two A4 pages with a deliberate break between experience entries. */
 @page { size: A4; margin: 14mm 16mm; }
 @media print {
   :root { --fg: #000; --fg-2: #4a4945; --line: #c9c6bf; --gutter: 0; --gap: 5mm; --when: 33mm; --print-label: 38mm; color-scheme: light; }
@@ -97,16 +104,15 @@ h3 { font: 500 1rem/1.6 var(--font-body); }
   h1 { font-size: 30pt; }
   .role { margin-top: 2.5mm; font-size: 11pt; }
   .portrait { width: 22mm; background: none; }
-  /* Grid sections do not split across pages reliably, so print places the label beside a plain block. */
-  .sec { display: flow-root; padding: 3.2mm 0 3.6mm; }
-  .sec h2 { float: left; width: var(--print-label); }
-  .rows { margin-left: var(--print-label); }
-  .sec:has(.rows > li:nth-child(2)):not(:has(.rows > li:nth-child(4))) { break-inside: avoid; }
+  .sec { grid-template-columns: var(--print-label) minmax(0, 1fr); column-gap: 0; padding: 5mm 0 6mm; break-inside: avoid; }
+  .experience-continuation { break-before: page; padding-top: 0; border-top: 0; }
   h3 { font-size: 9pt; line-height: 1.42; }
   .sec h2 { gap: 2mm; font-size: 11pt; }
   .i { width: 8pt; height: 8pt; stroke-width: 1.1; }
-  .rows > li { padding-block: 2mm; break-inside: avoid; }
+  .rows > li { padding-block: 3mm; break-inside: avoid; }
+  .experience .what p + p { margin-top: 1.4mm; }
   .intro p, .intro p + p { font-size: 9pt; line-height: 1.42; }
   .intro p + p { margin-top: .6em; }
+  .print-line { display: block; }
   h2 { break-after: avoid; }
 }
